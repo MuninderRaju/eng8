@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TS TET English – Part 8 (Reading Comprehension)</title>
+
+<style>
+body{font-family:Arial,sans-serif;background:#eef2f7;margin:0;padding:10px}
+.container{max-width:1000px;margin:auto;background:#fff;padding:15px;border-radius:10px}
+h2{text-align:center;color:#1f2d3d}
+.timer{text-align:center;font-size:18px;color:#c0392b;font-weight:bold;margin-bottom:15px}
+.passage{background:#f9f9f9;padding:12px;border-left:4px solid #2980b9;margin:15px 0}
+.question{margin-bottom:15px;padding:10px;border-bottom:1px solid #ddd}
+.question p{font-weight:bold}
+label{display:block;margin:6px 0;padding:4px;cursor:pointer}
+.correct{background:#d4edda}
+.wrong{background:#f8d7da}
+.answer{font-weight:bold;color:#155724;margin-top:5px}
+button{width:100%;padding:12px;font-size:16px;background:#16a085;color:#fff;border:none;border-radius:5px}
+.result{text-align:center;font-size:18px;font-weight:bold;margin-top:20px}
+footer{text-align:center;font-weight:bold;margin-top:30px}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h2>TS TET – Paper II (ENGLISH)<br>PART–8 : Reading Comprehension (30 MCQs)</h2>
+
+<div class="timer" id="timer">Time Left: 20:00</div>
+
+<div class="passage">
+<b>Passage – 1</b><br><br>
+Reading is not merely decoding words; it is an active process of constructing meaning.
+Good readers interact with the text, predict outcomes, question ideas, and connect new
+information with prior knowledge. Teaching strategies like skimming, scanning, and
+summarizing help learners become independent readers.
+</div>
+
+<div class="passage">
+<b>Passage – 2</b><br><br>
+Assessment should support learning rather than merely measure it. When teachers use
+assessment during instruction, they can identify gaps and give timely feedback.
+Constructive feedback motivates learners, while excessive focus on marks may
+discourage them.
+</div>
+
+<form id="quizForm">
+<div id="questions"></div>
+
+<button type="button" onclick="submitQuiz()">Submit</button>
+</form>
+
+<div class="result" id="result"></div>
+
+<footer>
+Prepared & Designed by<br>
+A Muninder Raju<br>
+GHM ZPHS CHINCHOLI B Nirmal Dist<br>
+muninderadluri@gmail.com
+</footer>
+</div>
+
+<script>
+const questions = [
+// Passage 1 (1–15)
+{q:"Reading is described as an active process because it involves:",o:["Pronouncing words","Constructing meaning","Memorising text","Reading aloud"],a:1},
+{q:"Good readers interact with the text by:",o:["Ignoring ideas","Predicting and questioning","Copying lines","Memorising"],a:1},
+{q:"Connecting new information with prior knowledge helps in:",o:["Confusion","Better understanding","Faster writing","Pronunciation"],a:1},
+{q:"Skimming and scanning help learners to:",o:["Improve comprehension","Write essays","Learn grammar","Improve handwriting"],a:0},
+{q:"Independent readers are those who:",o:["Depend on teachers","Understand texts on their own","Read aloud only","Memorise passages"],a:1},
+{q:"The passage suggests reading aloud alone is:",o:["Sufficient","Not sufficient","Best method","Unnecessary"],a:1},
+{q:"Which activity best supports the passage idea?",o:["Copy writing","Silent reading with questions","Grammar drills","Translation"],a:1},
+{q:"The teacher’s role in reading is mainly to:",o:["Test memory","Help interpret texts","Correct pronunciation only","Translate"],a:1},
+{q:"The word ‘constructing’ most nearly means:",o:["Destroying","Building","Ignoring","Repeating"],a:1},
+{q:"Good reading involves:",o:["Passive listening","Active thinking","Mechanical reading","Rote learning"],a:1},
+{q:"The passage emphasizes reading for:",o:["Marks","Meaning","Speed","Grammar"],a:1},
+{q:"Which practice contradicts the passage?",o:["Prediction questions","Only loud reading","Summarizing","Connecting to life"],a:1},
+{q:"The tone of the passage is:",o:["Humorous","Informative","Critical","Emotional"],a:1},
+{q:"The best title for passage–1 is:",o:["Reading for Exams","Reading as Meaning Making","Importance of Grammar","Silent Reading"],a:1},
+{q:"Teaching reading strategies mainly develops:",o:["Writing","Comprehension","Grammar","Pronunciation"],a:1},
+
+// Passage 2 (16–30)
+{q:"Assessment should mainly be used to:",o:["Give marks","Support learning","Rank students","Punish"],a:1},
+{q:"Assessment during teaching helps teachers to:",o:["Finish syllabus","Identify gaps","Save time","Compare students"],a:1},
+{q:"Timely feedback helps learners to:",o:["Fear","Improve learning","Compete","Memorise"],a:1},
+{q:"Excessive focus on marks may:",o:["Motivate learners","Discourage learners","Improve confidence","Increase learning"],a:1},
+{q:"Assessment that supports learning is called:",o:["Summative","Formative","Annual","Ranking"],a:1},
+{q:"Constructive feedback mainly results in:",o:["Fear","Motivation","Silence","Confusion"],a:1},
+{q:"Assessment helps learners take responsibility for:",o:["Punishment","Improvement","Marks","Competition"],a:1},
+{q:"Which practice matches passage–2?",o:["Only final exams","Assessment with feedback","Public ranking","Strict marking"],a:1},
+{q:"The word ‘constructive’ means:",o:["Negative","Helpful","Strict","Harsh"],a:1},
+{q:"Assessment during instruction is useful because it is:",o:["Delayed","Supportive","Punitive","Final"],a:1},
+{q:"The teacher’s role in assessment is to:",o:["Judge students","Support improvement","Rank learners","Give grades"],a:1},
+{q:"Assessment for learning focuses on:",o:["Marks","Learning process","Ranking","Final exams"],a:1},
+{q:"The tone of passage–2 is:",o:["Angry","Advisory","Narrative","Humorous"],a:1},
+{q:"The best title for passage–2 is:",o:["Marks and Exams","Assessment for Learning","Student Ranking","Final Testing"],a:1},
+{q:"The passage discourages assessment that is:",o:["Supportive","Mark-oriented","Feedback-based","Reflective"],a:1}
+];
+
+const qDiv=document.getElementById("questions");
+questions.forEach((q,i)=>{
+qDiv.innerHTML+=`
+<div class="question">
+<p>Q${i+1}. ${q.q}</p>
+${q.o.map((op,j)=>`
+<label><input type="radio" name="q${i}" value="${j}"> ${op}</label>
+`).join("")}
+<div class="answer" id="ans${i}" style="display:none"></div>
+</div>`;
+});
+
+let t=20*60;
+const timer=document.getElementById("timer");
+const intv=setInterval(()=>{
+let m=Math.floor(t/60),s=t%60;
+timer.textContent=`Time Left: ${m}:${s<10?'0'+s:s}`;
+t--;
+if(t<0){clearInterval(intv);submitQuiz();}
+},1000);
+
+function submitQuiz(){
+clearInterval(intv);
+let score=0;
+questions.forEach((q,i)=>{
+let sel=document.querySelector(`input[name=q${i}]:checked`);
+let opts=document.getElementsByName(`q${i}`);
+opts.forEach(r=>{
+r.disabled=true;
+if(r.value==q.a) r.parentElement.classList.add("correct");
+if(sel && r.checked && r.value!=q.a) r.parentElement.classList.add("wrong");
+});
+if(sel && sel.value==q.a) score++;
+document.getElementById(`ans${i}`).style.display="block";
+document.getElementById(`ans${i}`).innerHTML="✔ Correct Answer : "+q.o[q.a];
+});
+document.getElementById("result").innerHTML=
+`Score : ${score}/30 <br> Percentage : ${(score/30*100).toFixed(2)}%`;
+}
+</script>
+
+</body>
+</html>
